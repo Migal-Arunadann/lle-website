@@ -21,7 +21,7 @@ const INITIAL_ASSISTANT: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi — I'm LLE's studio assistant running on Phi-3 Mini. Ask about our websites, Shopify/e-commerce builds, medical content, mobile apps, or Agentic AI solutions.",
+    "Welcome to LLE Social Media. Ask anything about our websites, e-commerce and Shopify builds, medical content, mobile apps, or Agentic AI solutions.",
 };
 
 const CHAT_ENDPOINT =
@@ -178,15 +178,15 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="LLE AI Assistant"
-            className="mb-3 flex h-[min(540px,78vh)] w-[min(400px,calc(100vw-2.5rem))] flex-col overflow-hidden border border-line bg-ink shadow-[0_24px_64px_rgba(0,0,0,0.65)]"
+            aria-label="LLE Studio Assistant"
+            className="mb-3 flex h-[min(520px,calc(100vh-7rem))] w-[min(400px,calc(100vw-2.5rem))] flex-col overflow-hidden border border-line bg-ink shadow-[0_24px_64px_rgba(0,0,0,0.65)]"
           >
             {/* Header */}
             <header className="flex items-center justify-between border-b border-line bg-ink-2 px-4 py-3">
               <div className="min-w-0">
                 <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-coral">
                   <Asterisk className="h-3 w-3" />
-                  <span>Studio AI · Phi-3 Mini</span>
+                  <span>Studio Concierge</span>
                 </p>
                 <p className="mt-0.5 truncate font-display text-sm font-semibold text-paper">
                   Ask LLE Social Media
@@ -234,7 +234,7 @@ export default function ChatWidget() {
                   }`}
                 >
                   <span className="mb-1 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/70">
-                    {m.role === "user" ? "You" : "LLE AI"}
+                    {m.role === "user" ? "You" : "LLE Studio"}
                   </span>
                   <div
                     className={`max-w-[88%] border px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
@@ -310,7 +310,7 @@ export default function ChatWidget() {
                 )}
               </form>
               <div className="mt-2.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-mist/70">
-                <span>Hosted Private · Phi-3 Mini</span>
+                <span>Listen · Learn · Engage</span>
                 <button
                   type="button"
                   onClick={() => {
