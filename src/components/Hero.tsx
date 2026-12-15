@@ -250,7 +250,7 @@ export default function Hero() {
                 goSection("about");
               }}
               aria-label="Scroll to next section"
-              className="group inline-flex shrink-0 items-center gap-2.5 self-start font-mono text-[10px] uppercase tracking-[0.24em] text-mist transition-colors hover:text-coral sm:self-center sm:mr-44"
+              className="group inline-flex shrink-0 items-center gap-2.5 self-start font-mono text-[10px] uppercase tracking-[0.24em] text-mist transition-colors hover:text-coral sm:self-center sm:mr-52"
             >
               <span>Scroll · Discover</span>
               <span className="animate-cue grid h-7 w-7 place-items-center border border-line text-coral transition-colors group-hover:border-coral group-hover:bg-coral group-hover:text-ink">

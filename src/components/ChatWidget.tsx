@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Asterisk } from "../lib/motion";
 import { CONTACT_EMAIL } from "../lib/data";
 import { goSection } from "../lib/router";
@@ -30,6 +30,7 @@ const CHAT_ENDPOINT =
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
+  const prm = useReducedMotion();
   const [messages, setMessages] = useState<Message[]>([INITIAL_ASSISTANT]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -327,18 +328,66 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Sharp editorial launcher */}
-      <button
+      {/* Prominent animated yellow launcher */}
+      <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={open ? "Close Studio AI" : "Open Studio AI"}
-        className="group flex items-center gap-3 border border-line bg-ink-2/95 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper backdrop-blur-md shadow-xl transition-all duration-300 hover:border-coral"
+        aria-label={open ? "Close Ask LLE AI" : "Open Ask LLE AI"}
+        animate={
+          open || prm
+            ? { y: 0 }
+            : { y: [0, -5, 0] }
+        }
+        transition={
+          open || prm
+            ? { duration: 0.2 }
+            : { duration: 2.2, repeat: Infinity, repeatDelay: 2.4, ease: "easeInOut" }
+        }
+        whileHover={{ scale: 1.03, y: -2 }}
+        whileTap={{ scale: 0.98 }}
+        className={`group relative flex items-center gap-3 overflow-hidden px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 ${
+          open
+            ? "border border-line bg-ink-2/95 text-paper shadow-xl hover:border-coral"
+            : "border border-[#fef08a] bg-[#facc15] text-ink shadow-[0_0_0_1px_rgba(15,16,19,0.25),0_12px_36px_rgba(250,204,21,0.42)] hover:bg-[#fde047] hover:shadow-[0_14px_44px_rgba(250,204,21,0.62)]"
+        }`}
       >
-        <span className="h-2 w-2 bg-aqua" />
-        <span>{open ? "Close AI" : "Ask Studio AI"}</span>
-        <Asterisk className="h-3 w-3 text-coral transition-transform duration-300 group-hover:rotate-90" />
-      </button>
+        {/* Subtle periodic sheen sweep when closed */}
+        {!open && !prm && (
+          <motion.span
+            aria-hidden="true"
+            initial={{ x: "-140%" }}
+            animate={{ x: "260%" }}
+            transition={{
+              duration: 1.15,
+              repeat: Infinity,
+              repeatDelay: 3.2,
+              ease: "easeInOut",
+            }}
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+          />
+        )}
+
+        {/* Pulsing indicator dot */}
+        <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
+          {!open && !prm && (
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/55" />
+          )}
+          <span
+            className={`relative inline-flex h-2 w-2 rounded-full ${
+              open ? "bg-coral" : "bg-ink"
+            }`}
+          />
+        </span>
+
+        <span className="relative">{open ? "Close" : "Ask LLE AI"}</span>
+
+        <Asterisk
+          className={`relative h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-90 ${
+            open ? "text-coral" : "text-ink"
+          }`}
+        />
+      </motion.button>
     </div>
   );
 }
