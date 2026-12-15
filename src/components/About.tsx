@@ -30,7 +30,7 @@ export default function About() {
               <span className="text-coral">Impossible to Ignore.</span>
             </>
           }
-          note="10+ years, five crafts, one mission: a commanding digital presence that drives real results."
+          note="10+ years, six crafts, one mission: a commanding digital presence that drives real results."
         />
 
         <div className="grid gap-14 lg:grid-cols-12">
@@ -48,7 +48,7 @@ export default function About() {
                 We specialize in serving medical professionals and the
                 healthcare industry with high-impact content, patient-centric
                 posts and engaging videos, while designing stunning websites,
-                e-commerce stores and mobile apps for businesses across every
+                e-commerce stores, mobile apps and agentic AI solutions for businesses across every
                 industry.
               </p>
             </Reveal>

@@ -101,6 +101,7 @@ function bgCandidates(name: string): string[] {
 export const APPDEV_BG_CANDIDATES = bgCandidates("app-development-bg-lleweb.png");
 export const ECOMMERCE_BG_CANDIDATES = bgCandidates("ecommerce-bg-lleweb.png");
 export const SHOPIFY_BG_CANDIDATES = bgCandidates("shopify-bg-lleweb.png");
+export const AGENTIC_BG_CANDIDATES = bgCandidates("agentic-ai-bg-lleweb.png");
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {

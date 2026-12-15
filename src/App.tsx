@@ -12,6 +12,7 @@ import EcommercePage from "./components/EcommercePage";
 import ShopifyPage from "./components/ShopifyPage";
 import MedicalContentPage from "./components/MedicalContentPage";
 import WebsiteDesignPage from "./components/WebsiteDesignPage";
+import AgenticAiPage from "./components/AgenticAiPage";
 import { consumePendingSection, useRoute } from "./lib/router";
 import { useLogoTheme } from "./lib/theme";
 
@@ -60,6 +61,8 @@ export default function App() {
           <EcommercePage />
         ) : route === "shopify" ? (
           <ShopifyPage />
+        ) : route === "agentic-ai" ? (
+          <AgenticAiPage />
         ) : (
           <Home />
         )}

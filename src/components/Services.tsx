@@ -17,6 +17,7 @@ const TICKER = [
   "Shopify",
   "Medical Content",
   "App Development",
+  "Agentic AI",
   "Social Growth",
 ];
 

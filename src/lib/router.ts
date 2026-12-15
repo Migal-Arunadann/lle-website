@@ -22,7 +22,8 @@ export type Route =
   | "website-designing"
   | "app-development"
   | "ecommerce"
-  | "shopify";
+  | "shopify"
+  | "agentic-ai";
 
 export const SUB_ROUTES: Exclude<Route, "home">[] = [
   "about-us",
@@ -31,6 +32,7 @@ export const SUB_ROUTES: Exclude<Route, "home">[] = [
   "app-development",
   "ecommerce",
   "shopify",
+  "agentic-ai",
 ];
 
 export const ROUTE_PATHS: Record<Exclude<Route, "home">, string> = {
@@ -40,6 +42,7 @@ export const ROUTE_PATHS: Record<Exclude<Route, "home">, string> = {
   "app-development": "app-development",
   ecommerce: "ecommerce",
   shopify: "shopify",
+  "agentic-ai": "agentic-ai",
 };
 export const ABOUT_PATH = ROUTE_PATHS["about-us"];
 
@@ -69,6 +72,7 @@ export function getRoute(): Route {
   if (h.startsWith("#/app-development")) return "app-development";
   if (h.startsWith("#/ecommerce")) return "ecommerce";
   if (h.startsWith("#/shopify")) return "shopify";
+  if (h.startsWith("#/agentic-ai")) return "agentic-ai";
 
   const p = window.location.pathname.replace(/\/+$/, "");
   if (p.endsWith("/about-us")) return "about-us";
@@ -77,6 +81,7 @@ export function getRoute(): Route {
   if (p.endsWith("/app-development")) return "app-development";
   if (p.endsWith("/ecommerce")) return "ecommerce";
   if (p.endsWith("/shopify")) return "shopify";
+  if (p.endsWith("/agentic-ai")) return "agentic-ai";
   return "home";
 }
 
@@ -137,6 +142,7 @@ export const SERVICE_ROUTES: Record<string, Exclude<Route, "home">> = {
   "app-development": "app-development",
   ecommerce: "ecommerce",
   shopify: "shopify",
+  "agentic-ai": "agentic-ai",
 };
 
 /** Correct href for a service's "Learn More" link (page or in-page anchor). */

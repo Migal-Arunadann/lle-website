@@ -74,6 +74,7 @@ const BUSINESS_OFFERS = [
   "Stunning responsive websites on WordPress, Shopify & custom HTML",
   "Fully functional e-commerce stores",
   "Powerful mobile apps that elevate your brand",
+  "Agentic AI solutions that automate workflows, support and operations",
   "Scroll-stopping creatives & result-driven strategies",
 ];
 

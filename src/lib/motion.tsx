@@ -98,21 +98,24 @@ export function CountUp({
   suffix = "",
   decimals = 0,
   duration = 1700,
+  immediate = false,
   className,
 }: {
   to: number;
   suffix?: string;
   decimals?: number;
   duration?: number;
+  immediate?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
+  const active = immediate || inView;
   const prm = useReducedMotion();
   const [val, setVal] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!active) return;
     if (prm) {
       setVal(to);
       return;
@@ -126,7 +129,7 @@ export function CountUp({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration, prm]);
+  }, [active, to, duration, prm]);
 
   return (
     <span ref={ref} className={className}>
@@ -287,7 +290,7 @@ export function ServiceIcon({
   kind,
   className,
 }: {
-  kind: "web" | "cart" | "store" | "pulse" | "phone";
+  kind: "web" | "cart" | "store" | "pulse" | "phone" | "agent";
   className?: string;
 }) {
   const common = {
@@ -345,6 +348,20 @@ export function ServiceIcon({
           <path d="M20 9h8" />
           <path d="M19 20l-4 5 4 5M29 20l4 5-4 5" />
           <circle cx="24" cy="38.5" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "agent":
+      return (
+        <svg {...common} aria-hidden="true">
+          <circle cx="24" cy="24" r="6" />
+          <circle cx="24" cy="8" r="2.8" />
+          <circle cx="38" cy="16" r="2.8" />
+          <circle cx="38" cy="32" r="2.8" />
+          <circle cx="24" cy="40" r="2.8" />
+          <circle cx="10" cy="32" r="2.8" />
+          <circle cx="10" cy="16" r="2.8" />
+          <path d="M24 18v-7.2M29.2 21l6.4-3.6M29.2 27l6.4 3.6M24 30v7.2M18.8 27l-6.4 3.6M18.8 21l-6.4-3.6" />
+          <path d="M24 21v6M21 24h6" />
         </svg>
       );
     default:

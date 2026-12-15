@@ -25,7 +25,7 @@ export type Service = {
   accent: "coral" | "aqua" | "amber";
   description: string;
   deliverables: string[];
-  icon: "web" | "cart" | "store" | "pulse" | "phone";
+  icon: "web" | "cart" | "store" | "pulse" | "phone" | "agent";
 };
 
 export const SERVICES: Service[] = [
@@ -117,6 +117,24 @@ export const SERVICES: Service[] = [
       "Play Store launch",
       "Push & retention loops",
       "Post-launch care plans",
+    ],
+  },
+  {
+    id: "agentic-ai",
+    num: "06",
+    title: "Agentic AI Solutions",
+    tag: "Autonomous Ops",
+    accent: "aqua",
+    icon: "agent",
+    description:
+      "Autonomous AI agents built for real business workflows, not generic chatbots. From WhatsApp sales concierges and clinic intake agents to e-commerce support and internal knowledge copilots, we connect multi-agent workflows directly to your CRM, stores and tools with human-in-the-loop guardrails.",
+    deliverables: [
+      "Multi-agent workflow automation",
+      "WhatsApp & CRM sales concierges",
+      "Custom RAG & knowledge copilots",
+      "Clinic & patient intake agents",
+      "E-commerce order & cart agents",
+      "Human-in-the-loop guardrails",
     ],
   },
 ];

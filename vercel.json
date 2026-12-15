@@ -12,6 +12,8 @@
     { "source": "/ecommerce", "destination": "/index.html" },
     { "source": "/ecommerce/", "destination": "/index.html" },
     { "source": "/shopify", "destination": "/index.html" },
-    { "source": "/shopify/", "destination": "/index.html" }
+    { "source": "/shopify/", "destination": "/index.html" },
+    { "source": "/agentic-ai", "destination": "/index.html" },
+    { "source": "/agentic-ai/", "destination": "/index.html" }
   ]
 }

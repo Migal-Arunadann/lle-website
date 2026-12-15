@@ -683,7 +683,7 @@ export function Footer() {
           </a>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">
             We are a digital growth studio that builds websites, stores,
-            healthcare content and mobile apps for brands ready to stand out.
+            healthcare content, mobile apps and agentic AI solutions for brands ready to stand out.
           </p>
           <div className="mt-6 space-y-1 font-mono text-xs text-paper/70">
             <p>{CONTACT_EMAIL}</p>
